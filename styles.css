@@ -1,10 +1,12 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Unbounded:wght@300;400;500;600;700;800&display=swap');
+
 :root {
   --ink: #202a36;
   --teal: #207d73;
-  --teal2: #188578;
-  --white: #fff;
-  --muted: #e8efed;
+  --teal-light: #a7eee2;
+  --white: #ffffff;
+  --blue: #00315b;
 }
 
 * {
@@ -17,9 +19,10 @@ html {
 
 body {
   margin: 0;
-  font-family: Manrope, Arial, sans-serif;
   color: var(--ink);
-  background: #fff;
+  background: var(--white);
+  font-family: 'Manrope', Arial, sans-serif;
+  overflow-x: hidden;
 }
 
 a {
@@ -27,88 +30,99 @@ a {
   text-decoration: none;
 }
 
+h1, h2, h3 {
+  font-family: 'Unbounded', 'Manrope', sans-serif;
+}
+
 .topbar {
-  height: 38px;
+  width: min(94%, 1400px);
+  min-height: 38px;
   margin: 8px auto 0;
-  width: min(94%, 1320px);
   padding: 0 25px;
   border-radius: 40px;
   background: var(--ink);
-  color: white;
+  color: var(--white);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 22px;
+  gap: 20px;
   position: relative;
-  z-index: 5;
+  z-index: 10;
   box-shadow: 0 3px 7px #0002;
   font-size: 11px;
 }
 
 .brand {
-  font-weight: 600;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .topbar nav {
   display: flex;
-  gap: clamp(22px, 6vw, 90px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(25px, 7vw, 105px);
+}
+
+.topbar a {
+  transition: color .2s ease;
 }
 
 .topbar a:hover {
-  color: #8ed8cc;
+  color: var(--teal-light);
 }
 
 .nav-cta {
-  font-weight: 700;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 .menu-toggle {
   display: none;
-  background: none;
-  border: 0;
-  color: white;
-  font-size: 24px;
 }
 
-/* Главный экран */
+/* Первый экран */
 
 .hero {
-  max-width: 1320px;
-  margin: auto;
-  min-height: 285px;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 310px;
+  margin: 0 auto;
+  padding: 15px 5% 0;
   display: grid;
   grid-template-columns: 1fr 1.08fr;
-  align-items: center;
+  align-items: stretch;
   overflow: hidden;
-  padding: 15px 5% 0;
 }
 
 .hero-copy {
   position: relative;
   z-index: 1;
+  align-self: center;
   padding: 0 0 15px;
 }
 
 .eyebrow {
+  margin: 0 0 9px;
   color: var(--teal);
-  font-size: clamp(12px, 1.2vw, 17px);
-  margin: 0 0 7px;
+  font-size: clamp(12px, 1.1vw, 16px);
+  font-weight: 500;
 }
 
 .hero h1 {
-  font-size: clamp(48px, 5.2vw, 76px);
-  line-height: .91;
-  letter-spacing: -.045em;
   margin: 0 0 17px;
+  font-size: clamp(45px, 5.2vw, 76px);
+  line-height: 1.03;
+  letter-spacing: -.055em;
   font-weight: 800;
 }
 
 .hero-points {
-  list-style: none;
+  margin: 0 0 20px;
   padding: 0;
-  margin: 0 0 19px;
+  list-style: none;
   display: grid;
-  gap: 7px;
+  gap: 8px;
   font-size: clamp(11px, 1.05vw, 15px);
 }
 
@@ -117,32 +131,35 @@ a {
   align-items: center;
 }
 
-.hero-points li:before {
+.hero-points li::before {
   content: "✓";
   flex: 0 0 21px;
-  display: inline-grid;
-  place-items: center;
   width: 21px;
   height: 21px;
+  margin-right: 10px;
   border: 2px solid var(--teal);
   border-radius: 50%;
   color: var(--teal);
+  display: inline-grid;
+  place-items: center;
   font-weight: 800;
-  margin-right: 10px;
 }
 
 .button {
+  min-height: 38px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 10px 22px;
-  border-radius: 40px;
-  color: white;
-  font-weight: 700;
+  color: var(--white);
+  font-family: 'Manrope', Arial, sans-serif;
   font-size: 13px;
-  box-shadow: 0 3px 4px #0003;
-  transition: transform .2s, filter .2s;
+  font-weight: 800;
+  box-shadow: 0 3px 5px #0003;
+  transition: transform .2s ease, filter .2s ease;
 }
 
 .button:hover {
@@ -155,8 +172,9 @@ a {
 }
 
 .hero-visual {
-  height: 100%;
-  min-height: 270px;
+  width: 100%;
+  min-width: 0;
+  min-height: 295px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -164,11 +182,12 @@ a {
 }
 
 .hero-visual img {
+  display: block;
   width: 100%;
   height: 100%;
-  max-height: 285px;
-  object-fit: cover;
-  object-position: 50% 15%;
+  max-height: 310px;
+  object-fit: contain;
+  object-position: center bottom;
   mix-blend-mode: multiply;
 }
 
@@ -176,87 +195,89 @@ a {
 
 .dark {
   background: var(--ink);
-  color: white;
+  color: var(--white);
 }
 
 .section-inner {
-  max-width: 1180px;
-  margin: auto;
-  padding: 20px 5% 24px;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 22px 5% 25px;
 }
 
 .services h2,
 .cooperation h2 {
-  font-size: clamp(23px, 2.5vw, 34px);
-  margin: 0 0 19px;
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: clamp(23px, 2.4vw, 32px);
+  line-height: 1.2;
   font-weight: 800;
 }
 
-.center {
-  text-align: center;
-}
-
 .service-list {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
   display: grid;
   gap: 9px;
-  max-width: 1050px;
-  margin: auto;
 }
 
 .service-row {
-  border: 1.5px solid white;
-  border-radius: 40px;
   min-height: 47px;
+  border: 1.5px solid var(--white);
+  border-radius: 40px;
   display: flex;
   align-items: center;
   overflow: hidden;
 }
 
 .service-row.featured {
-  background: var(--teal);
   border-color: var(--teal);
+  background: var(--teal);
 }
 
 .number {
   align-self: stretch;
-  min-width: 95px;
-  background: white;
-  color: #111;
+  flex: 0 0 95px;
   border-radius: 40px;
+  background: var(--white);
+  color: #111111;
   display: grid;
   place-items: center;
-  font-size: 27px;
-  font-weight: 700;
+  font-size: 25px;
+  font-weight: 800;
 }
 
 .featured .number {
   color: var(--teal);
 }
 
-.service-row div {
-  padding: 5px 16px;
+.service-row > div {
   min-width: 0;
+  padding: 5px 17px;
 }
 
 .service-row h3 {
-  margin: 0 0 1px;
-  font-size: clamp(14px, 1.6vw, 21px);
-  line-height: 1.1;
+  margin: 0 0 2px;
+  font-size: clamp(14px, 1.5vw, 20px);
+  line-height: 1.15;
+  font-weight: 700;
 }
 
 .service-row p {
   margin: 0;
-  color: #d4dfdc;
+  color: #dce5e3;
   font-size: clamp(9px, .85vw, 12px);
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 /* Опыт и навыки */
 
 .experience-top {
+  min-height: 100px;
+  padding: 17px 4.5%;
   background: var(--teal);
-  color: white;
-  padding: 20px 4.5%;
+  color: var(--white);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -264,41 +285,45 @@ a {
 }
 
 .experience-top h2 {
-  font-size: clamp(25px, 3vw, 38px);
   margin: 0;
+  font-size: clamp(24px, 3vw, 38px);
+  line-height: 1.15;
   font-weight: 800;
 }
 
 .years {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 12px;
   text-align: right;
-  font-size: clamp(12px, 1.4vw, 17px);
-  line-height: 1.25;
+  font-size: clamp(12px, 1.35vw, 17px);
+  line-height: 1.3;
   font-weight: 300;
 }
 
 .years b {
-  font-size: 53px;
-  font-weight: 300;
+  font-size: 48px;
   line-height: 1;
+  font-weight: 300;
 }
 
 .years strong {
-  font-size: clamp(27px, 3.2vw, 43px);
   color: var(--ink);
-  white-space: nowrap;
+  font-size: clamp(27px, 3.2vw, 43px);
+  line-height: 1;
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .columns {
-  max-width: 1300px;
-  margin: auto;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
   padding: 22px 4% 25px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: 35px;
 }
 
 .columns article {
@@ -306,19 +331,19 @@ a {
 }
 
 .columns h3 {
-  color: var(--teal);
-  font-size: clamp(16px, 1.7vw, 22px);
-  line-height: 1.05;
-  text-align: center;
   margin: 0 0 13px;
+  color: var(--teal);
+  text-align: center;
+  font-size: clamp(15px, 1.55vw, 21px);
+  line-height: 1.15;
   font-weight: 800;
 }
 
 .columns ul {
-  padding-left: 17px;
   margin: 0;
-  font-size: clamp(11px, 1.05vw, 14px);
-  line-height: 1.2;
+  padding-left: 17px;
+  font-size: clamp(10px, .95vw, 13px);
+  line-height: 1.3;
 }
 
 .columns li {
@@ -335,26 +360,26 @@ a {
 .steps {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px 25px;
+  gap: 13px 25px;
 }
 
 .step {
-  border-radius: 22px;
-  background: white;
+  min-height: 76px;
+  padding: 12px 17px;
+  border-radius: 21px;
+  background: var(--white);
   color: var(--teal);
-  padding: 12px 18px;
-  min-height: 75px;
 }
 
 .step.active {
   background: var(--teal);
-  color: white;
+  color: var(--white);
 }
 
 .step h3 {
-  font-size: clamp(18px, 2vw, 27px);
-  line-height: 1.05;
   margin: 0 0 5px;
+  font-size: clamp(16px, 1.8vw, 24px);
+  line-height: 1.15;
   font-weight: 800;
 }
 
@@ -363,35 +388,35 @@ a {
 }
 
 .step p {
-  font-size: clamp(12px, 1.25vw, 16px);
   margin: 0;
-  line-height: 1.2;
+  font-size: clamp(11px, 1.1vw, 15px);
+  line-height: 1.3;
 }
 
 /* Наши принципы */
 
 .principles {
+  min-height: 230px;
+  padding: 25px 4%;
   background: var(--teal);
-  color: white;
-  padding: 22px 4%;
+  color: var(--white);
   display: grid;
-  grid-template-columns: minmax(210px, .85fr) 2fr;
+  grid-template-columns: minmax(250px, .85fr) 2fr;
   align-items: center;
   gap: 20px;
-  min-height: 180px;
 }
 
 .principles h2 {
-  font-size: clamp(34px, 4.5vw, 55px);
-  font-weight: 300;
-  line-height: .95;
   margin: 0;
-  letter-spacing: -.04em;
+  font-size: clamp(38px, 4.4vw, 57px);
+  line-height: .98;
+  letter-spacing: -.045em;
+  font-weight: 300;
 }
 
 .principle-words {
+  min-height: 175px;
   position: relative;
-  min-height: 145px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr;
@@ -399,9 +424,10 @@ a {
 }
 
 .principle-words span {
-  font-size: clamp(25px, 3.7vw, 49px);
+  font-family: 'Unbounded', 'Manrope', sans-serif;
+  font-size: clamp(25px, 3.6vw, 48px);
+  line-height: 1.05;
   font-weight: 800;
-  line-height: 1;
   white-space: nowrap;
 }
 
@@ -418,9 +444,9 @@ a {
   grid-row: 1;
   justify-self: start;
   align-self: end;
+  margin-top: 32px;
   color: #092e50;
-  margin-top: 35px;
-  transform: translateX(-20px);
+  transform: translateX(-35px);
 }
 
 .principle-words span:nth-child(3) {
@@ -428,9 +454,9 @@ a {
   grid-row: 2;
   justify-self: center;
   align-self: start;
-  color: #a7eee2;
   margin-top: 3px;
-  transform: translateX(-60px);
+  color: var(--teal-light);
+  transform: translateX(-65px);
 }
 
 .principle-words span:nth-child(4) {
@@ -438,61 +464,67 @@ a {
   grid-row: 2;
   justify-self: start;
   align-self: end;
-  color: white;
-  margin-bottom: 0;
+  color: var(--white);
 }
 
 /* Контакты */
 
 .contacts {
-  padding: 22px 2.5% 18px;
+  padding: 24px 2.5% 20px;
 }
 
 .contacts h2 {
-  font-size: clamp(32px, 4.4vw, 54px);
-  line-height: 1;
   margin: 0 0 4px;
+  font-size: clamp(32px, 4.2vw, 54px);
+  line-height: 1.1;
   font-weight: 800;
 }
 
 .contacts > p {
   margin: 0 0 20px;
-  font-size: clamp(11px, 1.1vw, 14px);
+  font-size: clamp(11px, 1.05vw, 14px);
 }
 
 .contact-line {
+  margin-bottom: 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: clamp(12px, 1.2vw, 16px);
-  font-weight: 600;
-  margin-bottom: 18px;
+  gap: 20px;
+  font-size: clamp(12px, 1.15vw, 16px);
+  font-weight: 700;
 }
 
-.contact-line a:first-child {
-  display: grid;
-  gap: 5px;
+.phone-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
 }
 
-.button-blue {
-  background: #00315b;
-  display: flex;
-  width: max-content;
-  margin: auto;
+.email-contact {
+  text-align: right;
 }
 
 .max-icon {
-  display: block;
-  width: 21px;
-  height: 21px;
+  display: inline-block;
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
   object-fit: contain;
 }
 
+.button-blue {
+  width: max-content;
+  margin: 0 auto;
+  display: flex;
+  background: var(--blue);
+}
+
 footer {
-  text-align: center;
   padding: 12px;
   background: #f4f6f6;
   color: #677078;
+  text-align: center;
   font-size: 11px;
 }
 
@@ -500,33 +532,33 @@ footer {
 
 @media (max-width: 900px) {
   .hero {
-    min-height: 270px;
+    min-height: 285px;
   }
 
   .hero-visual {
-    min-height: 250px;
+    min-height: 270px;
   }
 
   .columns {
-    gap: 18px;
+    gap: 20px;
   }
 
   .principles {
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: 210px 1fr;
   }
 
   .principle-words span {
-    font-size: clamp(22px, 3.3vw, 36px);
+    font-size: clamp(22px, 3vw, 35px);
   }
 }
 
-/* Телефоны */
+/* Мобильная версия */
 
 @media (max-width: 760px) {
   .topbar {
-    height: 48px;
-    padding: 0 17px;
+    min-height: 48px;
     margin-top: 7px;
+    padding: 0 17px;
   }
 
   .topbar nav,
@@ -536,25 +568,32 @@ footer {
 
   .menu-toggle {
     display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--white);
+    font-size: 24px;
+    cursor: pointer;
   }
 
   .topbar.open nav {
-    display: flex;
     position: absolute;
     top: 54px;
     left: 0;
     right: 0;
-    background: var(--ink);
     padding: 20px;
     border-radius: 18px;
+    background: var(--ink);
+    display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 18px;
   }
 
   .hero {
-    grid-template-columns: 1fr;
-    padding: 35px 6% 0;
     min-height: 0;
+    padding: 35px 6% 0;
+    grid-template-columns: 1fr;
   }
 
   .hero-copy {
@@ -566,38 +605,34 @@ footer {
   }
 
   .hero h1 {
-    font-size: clamp(52px, 12vw, 68px);
     margin-bottom: 20px;
+    font-size: clamp(48px, 12vw, 68px);
   }
 
   .hero-points {
+    margin-bottom: 23px;
     font-size: 12px;
     gap: 10px;
-    margin-bottom: 23px;
   }
 
   .hero-visual {
-    min-height: 260px;
     height: 280px;
+    min-height: 260px;
     margin: 12px -6% 0;
   }
 
   .hero-visual img {
-    object-position: 50% 15%;
+    max-height: 280px;
   }
 
   .section-inner {
-    padding: 32px 5%;
+    padding: 30px 5%;
   }
 
   .services h2,
   .cooperation h2 {
     margin-bottom: 22px;
-    font-size: 25px;
-  }
-
-  .service-list {
-    gap: 9px;
+    font-size: 24px;
   }
 
   .service-row {
@@ -606,11 +641,11 @@ footer {
   }
 
   .number {
-    min-width: 58px;
+    flex-basis: 58px;
     font-size: 23px;
   }
 
-  .service-row div {
+  .service-row > div {
     padding: 8px 11px;
   }
 
@@ -623,16 +658,17 @@ footer {
   }
 
   .experience-top {
-    display: block;
     padding: 25px 6%;
+    display: block;
   }
 
   .experience-top h2 {
-    font-size: 27px;
     margin-bottom: 14px;
+    font-size: 27px;
   }
 
   .years {
+    justify-content: flex-start;
     font-size: 11px;
     gap: 7px;
   }
@@ -646,15 +682,15 @@ footer {
   }
 
   .columns {
-    grid-template-columns: 1fr;
-    gap: 14px;
     padding: 25px 7%;
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .columns h3 {
+    margin-bottom: 9px;
     text-align: left;
     font-size: 19px;
-    margin-bottom: 9px;
   }
 
   .columns ul {
@@ -663,17 +699,18 @@ footer {
   }
 
   .steps {
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
 
   .step {
-    padding: 15px 13px;
     min-height: 105px;
+    padding: 15px 13px;
     border-radius: 18px;
   }
 
   .step h3 {
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .step p {
@@ -681,10 +718,10 @@ footer {
   }
 
   .principles {
+    min-height: 0;
+    padding: 27px 6%;
     grid-template-columns: 1fr;
     gap: 15px;
-    padding: 27px 6%;
-    min-height: 0;
   }
 
   .principles h2 {
@@ -697,7 +734,7 @@ footer {
   }
 
   .principle-words span {
-    font-size: clamp(20px, 5.8vw, 34px);
+    font-size: clamp(19px, 5.5vw, 34px);
     white-space: normal;
   }
 
@@ -726,26 +763,26 @@ footer {
   }
 
   .contacts > p {
-    font-size: 12px;
     margin-bottom: 25px;
+    font-size: 12px;
   }
 
   .contact-line {
-    font-size: 12px;
     margin-bottom: 25px;
-    gap: 12px;
+    gap: 14px;
     flex-wrap: wrap;
+    font-size: 12px;
   }
 
   .button {
-    font-size: 13px;
     padding: 12px 18px;
+    font-size: 13px;
   }
 }
 
 @media (max-width: 390px) {
   .hero h1 {
-    font-size: 53px;
+    font-size: 50px;
   }
 
   .steps {
@@ -761,8 +798,8 @@ footer {
   }
 
   .principle-words {
-    grid-template-columns: 1fr 1fr;
     min-height: 150px;
+    grid-template-columns: 1fr 1fr;
   }
 
   .principle-words span {
